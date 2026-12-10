@@ -334,6 +334,8 @@ case "$GPU_DRIVER" in
   nouveau|none)  PKGS+=(mesa lib32-mesa vulkan-nouveau lib32-vulkan-nouveau) ;;
 esac
 PKGS+=("${HW_PKGS[@]}")
+# rice: script + serif fonts for the desktop clock, cursor theme, GTK apps follow the KDE colours
+if [[ "$INSTALL_RICE" == 1 ]]; then PKGS+=(tex-gyre-fonts capitaine-cursors breeze-gtk kde-gtk-config); fi
 GAMING_PKGS=(steam gamemode lib32-gamemode mangohud lib32-mangohud gamescope)
 if [[ "$INSTALL_GAMING" == 1 && "$GPU_DRIVER" != nvidia-legacy ]]; then PKGS+=("${GAMING_PKGS[@]}"); fi
 pac "${PKGS[@]}"
@@ -464,6 +466,7 @@ AUR_PKGS=(brave-bin)
 [[ "$INSTALL_GAMING" == 1 ]] && AUR_PKGS+=(protonup-qt)
 [[ "$INSTALL_VRC"    == 1 ]] && AUR_PKGS+=(alcom-bin unityhub vrcx-bin)
 [[ "$INSTALL_VR"     == 1 ]] && AUR_PKGS+=(xr-hardware envision-xr-git wivrn-server)
+[[ "$INSTALL_RICE"   == 1 ]] && AUR_PKGS+=(plasma6-applets-plasmusic-toolbar)   # now-playing bar widget
 [[ "$GPU_DRIVER" == nvidia-legacy ]] && AUR_PKGS=(nvidia-580xx-dkms nvidia-580xx-utils lib32-nvidia-580xx-utils "${AUR_PKGS[@]}")
 AUR_PKGS+=("${HW_AUR[@]}")
 aur "${AUR_PKGS[@]}"
@@ -551,6 +554,22 @@ if [[ "$INSTALL_RICE" == 1 && -d /root/edx/rice ]]; then
   install -Dm644 "$R/colors/BloodMoon.colors" /usr/share/color-schemes/BloodMoon.colors
   cp -r "$R/wallpaper/EdxBloodMoon" /usr/share/wallpapers/
   install -Dm755 "$R/apply-rice.sh" /usr/local/bin/edx-apply-rice
+  # desktop clock widget, moon icon, Konsole + btop themes
+  mkdir -p /usr/share/plasma/plasmoids
+  cp -r "$R/plasmoids/com.edx.bloodmoon.clock" /usr/share/plasma/plasmoids/
+  install -Dm644 "$R/icons/edx-bloodmoon.png" /usr/share/pixmaps/edx-bloodmoon.png
+  install -Dm644 "$R/konsole/BloodMoon.colorscheme" /usr/share/konsole/BloodMoon.colorscheme
+  install -Dm644 "$R/konsole/BloodMoon.profile"     /usr/share/konsole/BloodMoon.profile
+  install -Dm644 "$R/btop/bloodmoon.theme"          /usr/share/btop/themes/bloodmoon.theme
+  # login screen wallpaper (Plasma Login Manager reads it only from /etc/plasmalogin.conf itself)
+  if [[ -f /usr/lib/systemd/system/plasmalogin.service ]]; then
+    if ! grep -q 'Wallpaper\]\[org.kde.image' /etc/plasmalogin.conf 2>/dev/null; then
+      cat "$R/login/plasmalogin.conf" >> /etc/plasmalogin.conf
+    fi
+  elif [[ -d /usr/share/sddm/themes/breeze ]]; then
+    printf '[General]\nbackground=/usr/share/wallpapers/EdxBloodMoon/contents/images/2560x1440.jpg\ntype=image\n' \
+      > /usr/share/sddm/themes/breeze/theme.conf.user
+  fi
   install -Dm644 "$R/kitty/kitty.conf" "$UHOME/.config/kitty/kitty.conf"
   install -Dm644 "$R/shell/starship.toml" "$UHOME/.config/starship.toml"
   mkdir -p "$UHOME/.config/autostart"

@@ -26,10 +26,10 @@ fi
 
 kw() { kwriteconfig6 "$@"; }
 
-# Virtual desktops named I II III IV (the pager in the top bar shows these)
+# Virtual desktops I-IV, each with a moon phase (the pager in the top bar shows these names)
 kw --file kwinrc --group Desktops --key Number 4
 kw --file kwinrc --group Desktops --key Rows 1
-i=1; for n in I II III IV; do kw --file kwinrc --group Desktops --key "Name_$i" "$n"; i=$((i+1)); done
+i=1; for n in "🌒 I" "🌓 II" "🌔 III" "🌕 IV"; do kw --file kwinrc --group Desktops --key "Name_$i" "$n"; i=$((i+1)); done
 
 # Blur + translucency for the frosted look
 kw --file kwinrc --group Plugins --key blurEnabled true
@@ -51,7 +51,28 @@ kw --file kdeglobals --group General --key TerminalService kitty.desktop
 # Look-and-feel package: panels, dock, desktop widgets, colours, icons
 plasma-apply-lookandfeel -a com.edx.bloodmoon --resetLayout || echo "look-and-feel apply failed"
 plasma-apply-colorscheme BloodMoon || true
-plasma-apply-wallpaperimage "${WALLPAPER:-/usr/share/wallpapers/EdxBloodMoon/contents/images/2560x1440.jpg}" || true
+WP="${WALLPAPER:-/usr/share/wallpapers/EdxBloodMoon/contents/images/2560x1440.jpg}"
+plasma-apply-wallpaperimage "$WP" || true
+plasma-apply-cursortheme capitaine-cursors >/dev/null 2>&1 || true
+
+# Lock screen: same wallpaper
+kw --file kscreenlockerrc --group Greeter --key WallpaperPlugin org.kde.image
+kw --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key Image "file://$WP"
+
+# Boot splash: the Blood Moon one from the look-and-feel package
+kw --file ksplashrc --group KSplash --key Engine KSplashQML
+kw --file ksplashrc --group KSplash --key Theme com.edx.bloodmoon
+
+# Konsole: Blood Moon profile as the default (kitty stays the main terminal)
+kw --file konsolerc --group "Desktop Entry" --key DefaultProfile BloodMoon.profile
+
+# btop: Blood Moon theme, transparent background (btop fills in the rest of its config)
+mkdir -p "$HOME/.config/btop"
+if [[ -f "$HOME/.config/btop/btop.conf" ]]; then
+  sed -i 's/^color_theme = .*/color_theme = "bloodmoon"/; s/^theme_background = .*/theme_background = False/' "$HOME/.config/btop/btop.conf"
+else
+  printf 'color_theme = "bloodmoon"\ntheme_background = False\n' > "$HOME/.config/btop/btop.conf"
+fi
 
 # Ask KWin to reload its settings
 dbus-send --session --type=signal /KWin org.kde.KWin.reloadConfig 2>/dev/null || true

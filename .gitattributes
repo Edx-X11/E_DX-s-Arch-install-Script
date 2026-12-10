@@ -9,3 +9,8 @@
 defaults text eol=lf
 *.jpg    binary
 *.png    binary
+*.qml         text eol=lf
+*.colorscheme text eol=lf
+*.profile     text eol=lf
+*.theme       text eol=lf
+*.png         binary

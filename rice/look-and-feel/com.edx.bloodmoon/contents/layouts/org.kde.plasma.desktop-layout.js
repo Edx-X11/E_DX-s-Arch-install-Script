@@ -1,8 +1,13 @@
 // E_DX "Blood Moon" layout for KDE Plasma 6
 // Top bar: launcher | clock | desktops I-IV | ... | now playing | tray
-// Left: floating icon dock.  Desktop: big clock top-right, CPU/RAM rings bottom-right.
+// Left: floating icon dock.  Desktop: Blood Moon Clock top-right, CPU/RAM rings bottom-right.
 
 function safe(fn) { try { fn(); } catch (e) { print("edx-layout: " + e); } }
+
+// use an extra widget if it's installed, otherwise Plasma's own one
+function have(plugin) {
+    try { return knownWidgetTypes.indexOf(plugin) !== -1; } catch (e) { return false; }
+}
 
 // start clean
 panels().forEach(function (p) { p.remove(); });
@@ -17,7 +22,7 @@ safe(function () { top.hiding = "none"; });
 var kickoff = top.addWidget("org.kde.plasma.kickoff");
 safe(function () {
     kickoff.currentConfigGroup = ["General"];
-    kickoff.writeConfig("icon", "distributor-logo-archlinux");
+    kickoff.writeConfig("icon", "/usr/share/pixmaps/edx-bloodmoon.png");   // the blood moon
 });
 
 var barClock = top.addWidget("org.kde.plasma.digitalclock");
@@ -30,12 +35,17 @@ top.addWidget("org.kde.plasma.panelspacer");
 
 var pager = top.addWidget("org.kde.plasma.pager");
 pager.currentConfigGroup = ["General"];
-pager.writeConfig("displayedText", "Name");   // shows I II III IV
+pager.writeConfig("displayedText", "Name");   // desktop names, e.g. "🌒 I" (set by edx-apply-rice)
 pager.writeConfig("showWindowIcons", false);
 
 top.addWidget("org.kde.plasma.panelspacer");
 
-var media = top.addWidget("org.kde.plasma.mediacontroller");
+// now playing: scrolling title + prev/play/next, like the old bar (PlasMusic Toolbar from the AUR)
+if (have("plasmusic-toolbar")) {
+    top.addWidget("plasmusic-toolbar");
+} else {
+    top.addWidget("org.kde.plasma.mediacontroller");
+}
 top.addWidget("org.kde.plasma.systemtray");
 
 // ---------------- left dock ----------------
@@ -71,19 +81,23 @@ for (var i = 0; i < allDesktops.length; i++) {
     var geo = screenGeometry(d.screen);
     var W = geo.width, H = geo.height;
 
-    // big clock, top right
-    var clock = d.addWidget("org.kde.plasma.digitalclock", W - 620, 70, 560, 260);
-    clock.currentConfigGroup = ["Appearance"];
-    clock.writeConfig("autoFontAndSize", false);
-    clock.writeConfig("fontFamily", "Inter");
-    clock.writeConfig("fontWeight", 200);
-    clock.writeConfig("fontSize", 72);
-    clock.writeConfig("showDate", true);
-    clock.writeConfig("dateDisplayFormat", "BelowTime");
-    clock.writeConfig("dateFormat", "custom");
-    clock.writeConfig("customDateFormat", "dddd  ·  dd MMMM yyyy");
-    clock.writeConfig("use24hFormat", 2);
-    safe(function () { clock.currentConfigGroup = []; clock.writeConfig("UserBackgroundHints", "ShadowBackground"); });
+    // big clock, top right: Blood Moon Clock (outlined time, script day, serif date)
+    if (have("com.edx.bloodmoon.clock")) {
+        d.addWidget("com.edx.bloodmoon.clock", W - 640, 50, 600, 320);
+    } else {
+        var clock = d.addWidget("org.kde.plasma.digitalclock", W - 620, 70, 560, 260);
+        clock.currentConfigGroup = ["Appearance"];
+        clock.writeConfig("autoFontAndSize", false);
+        clock.writeConfig("fontFamily", "Inter");
+        clock.writeConfig("fontWeight", 200);
+        clock.writeConfig("fontSize", 72);
+        clock.writeConfig("showDate", true);
+        clock.writeConfig("dateDisplayFormat", "BelowTime");
+        clock.writeConfig("dateFormat", "custom");
+        clock.writeConfig("customDateFormat", "dddd  ·  dd MMMM yyyy");
+        clock.writeConfig("use24hFormat", 2);
+        safe(function () { clock.currentConfigGroup = []; clock.writeConfig("UserBackgroundHints", "ShadowBackground"); });
+    }
 
     // CPU + RAM rings, bottom right
     var monitors = [
