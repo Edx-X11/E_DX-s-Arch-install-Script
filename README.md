@@ -1,11 +1,4 @@
-```text
-   ███████╗    ██████╗ ██╗  ██╗
-   ██╔════╝    ██╔══██╗╚██╗██╔╝   Arch install script v3 "Blood Moon"
-   █████╗      ██║  ██║ ╚███╔╝    KDE Plasma · NVIDIA · Steam · VR · VRChat
-   ██╔══╝      ██║  ██║ ██╔██╗
-   ███████╗███╗██████╔╝██╔╝ ██╗   github.com/Edx-X11
-   ╚══════╝╚══╝╚═════╝ ╚═╝  ╚═╝
-```
+<img src="assets/banner.png" alt="E_DX banner" width="100%">
 
 # E_DX's Arch Install Script — v3 "Blood Moon"
 
