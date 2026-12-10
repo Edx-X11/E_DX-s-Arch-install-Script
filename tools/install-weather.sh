@@ -1,25 +1,37 @@
 #!/usr/bin/env bash
 # Installs E_DX's weather checker (PyQt5) to /opt/edx-weather.
-# The Python files live as assets on the repo's "python" release, so they are
-# pulled from the GitHub API rather than from the repo tree.
+# The code comes from the repo's main branch; if that has no weather code yet,
+# it falls back to the assets on the repo's "python" release.
 # Dependencies (python-pyqt5, python-requests) come from pacman, not pip,
 # because Arch blocks system-wide pip installs (PEP 668).
 set -euo pipefail
 
 REPO="${WEATHER_REPO:-Edx-X11/E_DX-s-weather-script}"
+BRANCH="${WEATHER_BRANCH:-main}"
 TAG="${WEATHER_TAG:-python}"
 DEST="${WEATHER_DEST:-/opt/edx-weather}"
 
 mkdir -p "$DEST"
-echo "Fetching release '$TAG' from $REPO"
-json="$(curl -fsSL "https://api.github.com/repos/$REPO/releases/tags/$TAG")" \
-  || { echo "GitHub API unreachable"; exit 1; }
 
-while IFS=$'\t' read -r name url; do
-  [[ -n "$name" ]] || continue
-  echo "  - $name"
-  curl -fsSL "$url" -o "$DEST/$name"
-done < <(jq -r '.assets[] | [.name, .browser_download_url] | @tsv' <<<"$json")
+from_repo() {
+  echo "Fetching $REPO ($BRANCH branch)"
+  curl -fsSL "https://api.github.com/repos/$REPO/tarball/$BRANCH" \
+    | tar -xz -C "$DEST" --strip-components=1 || return 1
+  [[ -n "$(find "$DEST" -maxdepth 1 -name 'weather_checker*.py' -print -quit)" ]]
+}
+
+from_release() {
+  echo "Fetching release '$TAG' from $REPO"
+  local json
+  json="$(curl -fsSL "https://api.github.com/repos/$REPO/releases/tags/$TAG")" || return 1
+  while IFS=$'\t' read -r name url; do
+    [[ -n "$name" ]] || continue
+    echo "  - $name"
+    curl -fsSL "$url" -o "$DEST/$name"
+  done < <(jq -r '.assets[] | [.name, .browser_download_url] | @tsv' <<<"$json")
+}
+
+from_repo || from_release || { echo "GitHub unreachable: couldn't download the weather checker"; exit 1; }
 
 # Unpack any archives that came with the release
 for a in "$DEST"/*.zip;    do [[ -e "$a" ]] && unzip -oq "$a" -d "$DEST"; done
@@ -58,4 +70,5 @@ Type=Application
 Categories=Utility;
 EOF
 echo "Weather checker installed: run 'edx-weather' (entry: $entry)"
-echo "Put your OpenWeatherMap API key into ~/.local/share/edx-weather/$rel (created on first run)."
+echo "Put your OpenWeatherMap API key in ~/.local/share/edx-weather/api_key.txt (the folder is created on first run),"
+echo "or set OPENWEATHERMAP_API_KEY."

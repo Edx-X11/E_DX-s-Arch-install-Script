@@ -72,6 +72,7 @@ tools/install-weather.sh  weather checker installer
 tools/steamvr-fix.sh      -> /usr/local/bin/edx-steamvr-fix
 rice/                     Blood Moon look-and-feel, colours, wallpaper, kitty, starship, apply script
 iso/build-iso.sh          custom ISO builder
+legacy/                   the old arch.sh and bash.bash, kept for reference only
 ```
 
 `.gitattributes` keeps Linux line endings: scripts saved with Windows (CRLF) endings won't run in bash.
