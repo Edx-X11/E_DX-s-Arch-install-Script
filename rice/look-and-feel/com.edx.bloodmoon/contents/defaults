@@ -11,7 +11,7 @@ widgetStyle=Breeze
 name=default
 
 [kcminputrc][Mouse]
-cursorTheme=breeze_cursors
+cursorTheme=capitaine-cursors
 
 [kwinrc][WindowSwitcher]
 LayoutName=org.kde.breeze.desktop
@@ -23,5 +23,6 @@ LayoutName=org.kde.breeze.desktop
 library=org.kde.breeze
 theme=Breeze
 
-[KSplash]
-Theme=org.kde.Breeze
+[ksplashrc][KSplash]
+Engine=KSplashQML
+Theme=com.edx.bloodmoon

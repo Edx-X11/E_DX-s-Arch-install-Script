@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [ { "Name": "E_DX" } ],
+        "Category": "Date and Time",
+        "Description": "Big outlined clock with the day in script and the date in serif capitals",
+        "Icon": "preferences-system-time",
+        "Id": "com.edx.bloodmoon.clock",
+        "License": "GPL-3.0-or-later",
+        "Name": "Blood Moon Clock",
+        "Version": "1.0",
+        "Website": "https://github.com/Edx-X11/E_DX-s-Arch-install-Script"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
