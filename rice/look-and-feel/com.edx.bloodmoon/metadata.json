@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [ { "Name": "E_DX" } ],
+        "Category": "",
+        "Description": "Blood Moon: dusky rose and plum, floating top bar, side dock, desktop clock and CPU/RAM rings",
+        "Id": "com.edx.bloodmoon",
+        "License": "GPL-3.0-or-later",
+        "Name": "E_DX Blood Moon",
+        "Version": "1.0",
+        "Website": "https://github.com/Edx-X11/E_DX-s-Arch-install-Script"
+    },
+    "X-Plasma-APIVersion": "2"
+}
