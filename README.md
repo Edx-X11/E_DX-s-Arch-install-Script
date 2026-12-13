@@ -6,6 +6,8 @@ A one-shot Arch Linux installer that leaves you with a riced **KDE Plasma** desk
 **gaming, VR and VRChat creation**. It checks your hardware first and picks drivers and audio tweaks to match.
 Share it, fork it, and if you have ideas to make it better let me know :}
 
+**Website:** [repo.etworks.xyz](https://repo.etworks.xyz/)
+
 ## What you get
 
 | Area | Details |
