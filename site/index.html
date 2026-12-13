@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; script-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E_DX's Arch Install Script: Arch Linux set up for gaming, VR and VRChat</title>
+<meta name="description" content="A one-shot Arch Linux installer that detects your hardware and leaves you with a riced KDE Plasma desktop ready for gaming, VR and VRChat creation. Free and open source.">
+<meta name="theme-color" content="#160c12">
+<link rel="canonical" href="https://repo.etworks.xyz/">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="styles.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="etworks.xyz">
+<meta property="og:title" content="E_DX's Arch Install Script">
+<meta property="og:description" content="Arch Linux with a riced KDE Plasma desktop, set up for gaming, VR and VRChat creation in one run.">
+<meta property="og:url" content="https://repo.etworks.xyz/">
+<meta property="og:image" content="https://repo.etworks.xyz/img/desktop.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "E_DX's Arch Install Script", "url": "https://repo.etworks.xyz/",
+ "applicationCategory": "DeveloperApplication", "operatingSystem": "Arch Linux",
+ "description": "A one-shot Arch Linux installer for a KDE Plasma desktop set up for gaming, VR and VRChat creation.",
+ "license": "https://www.gnu.org/licenses/gpl-3.0.html", "codeRepository": "https://github.com/Edx-X11/E_DX-s-Arch-install-Script",
+ "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"},
+ "author": {"@type": "Person", "name": "Maddie/Matta", "alternateName": "E_DX", "url": "https://etworks.xyz/"}}
+</script>
+<link rel="stylesheet" href="edx-load.css">
+<script src="edx-load.js"></script>
+</head>
+<body>
+<div class="edx-load" aria-hidden="true"><img src="edx-logo.png" width="112" height="112" alt=""><p>E_DX's Arch Install Script<span>repo.etworks.xyz</span></p><b><i></i></b></div>
+<a class="skip" href="#install">Skip to install</a>
+<header class="top">
+  <a class="mark" href="https://etworks.xyz/"><span class="sub">repo</span><span class="apex">.etworks.xyz</span></a>
+  <nav aria-label="Site">
+    <a href="https://github.com/Edx-X11/E_DX-s-Arch-install-Script/releases/latest">Releases</a>
+    <a href="https://github.com/Edx-X11/E_DX-s-Arch-install-Script">Source</a>
+    <a href="https://etworks.xyz/">All projects</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero single">
+  <div>
+    <h1>E_DX's Arch Install Script</h1>
+    <p class="lede">A one-shot <b>Arch Linux</b> installer. It checks your hardware first, picks the right drivers and audio
+      tweaks, and leaves you with a riced <b>KDE Plasma</b> desktop ready for <b>gaming, VR and VRChat creation</b>.</p>
+    <p class="actions">
+      <a class="btn" href="#install">Install it</a>
+      <a class="btn ghost" href="https://github.com/Edx-X11/E_DX-s-Arch-install-Script">View the script</a>
+    </p>
+    <p class="small">Free and open source under the GPL-3.0. Version 3, "Blood Moon".</p>
+  </div>
+</section>
+
+<figure class="wide-shot">
+  <img src="img/desktop.jpg" width="1400" height="788" alt="The Blood Moon desktop: a rose and plum KDE Plasma desktop with a floating top bar, a side dock, a large clock, CPU and RAM rings, and gromfetch in a kitty terminal.">
+  <figcaption>An artist's mockup of the Blood Moon desktop the script sets up.</figcaption>
+</figure>
+
+<section class="get" aria-labelledby="what-h">
+  <h2 id="what-h">What you get</h2>
+  <ul class="feats">
+    <li><h3>A safe base</h3><p>Btrfs with Snapper snapshots you can boot from GRUB, zram swap, and both the <code>linux</code> and <code>linux-lts</code> kernels.</p></li>
+    <li><h3>KDE Plasma 6</h3><p>Wayland, Plasma Login Manager, Dolphin, kitty and Brave, with the Blood Moon look applied the first time you log in.</p></li>
+    <li><h3>The right GPU driver</h3><p>Detected for you: the open NVIDIA driver for RTX cards, the 580 series for older GTX cards, Mesa for AMD and Intel, and PRIME on hybrid laptops.</p></li>
+    <li><h3>Audio that just works</h3><p>PipeWire, with fixes matched to your hardware: laptop sound firmware, no popping on desktops, and low latency for USB audio interfaces.</p></li>
+    <li><h3>Gaming</h3><p>Steam, Gamemode, MangoHud, Gamescope and ProtonUp-Qt for GE-Proton.</p></li>
+    <li><h3>VR and VRChat</h3><p>ALCOM, Unity Hub and VRCX for creating, plus a SteamVR helper, Envision for Monado and WiVRn for wireless headsets.</p></li>
+  </ul>
+</section>
+
+<section id="install" class="how" aria-labelledby="install-h">
+  <h2 id="install-h">Install</h2>
+  <ol class="steps">
+    <li>Boot the <a href="https://archlinux.org/download/">official Arch ISO</a> in UEFI mode and connect to the internet (<code>iwctl</code> for Wi-Fi).</li>
+    <li>Get the script and run it:</li>
+  </ol>
+<pre><code>pacman -Sy git
+git clone https://github.com/Edx-X11/E_DX-s-Arch-install-Script
+cd E_DX-s-Arch-install-Script
+./archv3.sh</code></pre>
+  <p class="small">It shows what hardware it found and asks for the disk, username, hostname and passwords. <b>It confirms before
+    wiping the disk you pick.</b> Optional parts never stop the install: anything that fails is listed at the end.</p>
+
+  <h3>Options</h3>
+  <p class="small">Set any of these before the command, for example <code>INSTALL_VR=0 DISK=/dev/nvme0n1 ./archv3.sh</code>.</p>
+  <div class="table-wrap">
+  <table class="opts">
+    <tr><th>Variable</th><th>Default</th><th>What it does</th></tr>
+    <tr><td><code>DISK</code></td><td>asks</td><td>The disk to install to. It is wiped.</td></tr>
+    <tr><td><code>USERNAME</code>, <code>HOSTNAME_OVERRIDE</code></td><td><code>edx</code>, <code>gr0m</code></td><td>Your user and the computer's name.</td></tr>
+    <tr><td><code>TIMEZONE</code>, <code>LOCALE</code>, <code>KEYMAP</code>, <code>XKB_LAYOUT</code></td><td>London, en_GB, uk, gb</td><td>Region and keyboard.</td></tr>
+    <tr><td><code>GPU_DRIVER</code></td><td><code>auto</code></td><td>Or <code>nvidia</code>, <code>nvidia-legacy</code>, <code>amd</code>, <code>intel</code>, <code>nouveau</code>, <code>none</code>.</td></tr>
+    <tr><td><code>INSTALL_GAMING</code>, <code>INSTALL_VRC</code>, <code>INSTALL_VR</code>, <code>INSTALL_RICE</code></td><td><code>1</code></td><td>Set to <code>0</code> to skip that part.</td></tr>
+  </table>
+  </div>
+</section>
+
+<section class="how" aria-labelledby="extras-h">
+  <h2 id="extras-h">Also included</h2>
+  <div class="cols">
+    <div>
+      <h3>Gromfetch and the weather checker</h3>
+      <p><a href="https://gromfetch.etworks.xyz/">Gromfetch</a> greets you in every terminal, and the
+        <a href="https://weather.etworks.xyz/">E_DX weather checker</a> sits in the app menu.</p>
+    </div>
+    <div>
+      <h3>Your own install ISO</h3>
+      <p>On an Arch machine, <code>sudo ./iso/build-iso.sh</code> builds a live ISO with the installer built in. Boot it and type
+        <code>edx-install</code>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p>E_DX's Arch Install Script is made by <a href="https://maddie.etworks.xyz/">Maddie/Matta (E_DX)</a> in Glasgow. Part of <a href="https://etworks.xyz/">etworks.xyz</a>.</p>
+  <p class="links"><a href="https://github.com/Edx-X11/E_DX-s-Arch-install-Script">Source code</a><a href="https://github.com/Edx-X11/E_DX-s-Arch-install-Script/issues">Report a problem</a><a href="mailto:matt@etworks.xyz">matt@etworks.xyz</a></p>
+</footer>
+</body>
+</html>
