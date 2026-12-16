@@ -29,6 +29,7 @@ INSTALL_VR="${INSTALL_VR:-1}"           # SteamVR helpers, Envision (Monado), Wi
 INSTALL_RICE="${INSTALL_RICE:-1}"       # Blood Moon KDE Plasma rice
 INSTALL_GROMFETCH="${INSTALL_GROMFETCH:-1}"
 INSTALL_WEATHER="${INSTALL_WEATHER:-1}"
+INSTALL_RBI="${INSTALL_RBI:-1}"         # the RBI package repo: RBiPlaneDE, RB-Term, RB-Files, RBIScript, RBI apps
 
 GITHUB_USER="Edx-X11"
 REPO_URL="https://github.com/${GITHUB_USER}/E_DX-s-Arch-install-Script"
@@ -253,7 +254,7 @@ genfstab -U /mnt >> /mnt/etc/fstab
 mkdir -p /mnt/root/edx
 declare -p USERNAME HOSTNAME TIMEZONE LOCALE KEYMAP XKB_LAYOUT BOOT_NAME MIRROR_COUNTRY \
   GPU_DRIVER INSTALL_GAMING INSTALL_VRC INSTALL_VR INSTALL_RICE INSTALL_GROMFETCH \
-  INSTALL_WEATHER GITHUB_USER IS_LAPTOP HYBRID AUDIO_SOF AUDIO_USB_IF AUDIO_HDA AUDIO_VR \
+  INSTALL_WEATHER INSTALL_RBI GITHUB_USER IS_LAPTOP HYBRID AUDIO_SOF AUDIO_USB_IF AUDIO_HDA AUDIO_VR \
   HW_PKGS HW_AUR > /mnt/root/edx/edx.env
 printf '%s\n' "${HW_NOTES[@]}" > /mnt/root/edx/hardware.txt
 [[ "$INSTALL_RICE" == 1 ]] && cp -r "$SCRIPT_DIR/rice" /mnt/root/edx/rice
@@ -303,6 +304,16 @@ EOF
 sed -i 's/^#ParallelDownloads.*/ParallelDownloads = 10/; s/^#Color/Color\nILoveCandy/' /etc/pacman.conf
 sed -i '/^#\[multilib\]/{N;s/#//g}' /etc/pacman.conf
 pacman -Syu --noconfirm
+
+# ---- the RBI package repo ---------------------------------------------------
+# https://packages.etworks.xyz/ : E_DX's own apps and desktop, built from their releases.
+# Unsigned for now, hence SigLevel; pacman -Syu keeps them up to date afterwards.
+if [[ "$INSTALL_RBI" == 1 ]] && ! grep -q '^\[rbi\]' /etc/pacman.conf; then
+  printf '\n[rbi]\nSigLevel = Optional TrustAll\nServer = https://github.com/%s/rbi-packages/releases/download/repo\n' \
+    "$GITHUB_USER" >> /etc/pacman.conf
+  pacman -Sy --noconfirm || { warn "The RBI package repo isn't reachable; leaving it out"; INSTALL_RBI=0
+    sed -i '/^\[rbi\]/,+2d' /etc/pacman.conf; }
+fi
 
 # ---- packages ---------------------------------------------------------------
 info "Installing KDE Plasma + apps"
@@ -516,7 +527,14 @@ build_gromfetch() {
     gcc -O2 -o /usr/local/bin/gromfetch /tmp/gromfetch/gromfetch.c
   fi
 }
-if [[ "$INSTALL_GROMFETCH" == 1 ]]; then
+# ---- E_DX's apps from the RBI repo -----------------------------------------------
+if [[ "$INSTALL_RBI" == 1 ]]; then
+  info "Installing RBiPlaneDE, RB-Term, RB-Files, RBIScript and the RBI apps"
+  pac rbi-desktop rbi-kernel || warn "Some RBI packages failed"
+fi
+
+# gromfetch comes with rbi-desktop; build it only if that didn't happen
+if [[ "$INSTALL_GROMFETCH" == 1 ]] && ! command -v gromfetch >/dev/null; then
   info "Building gromfetch"
   build_gromfetch || warn "gromfetch build failed"
 fi

@@ -21,6 +21,7 @@ Share it, fork it, and if you have ideas to make it better let me know :}
 | VRChat | [ALCOM](https://vrc-get.anatawa12.com/en/alcom/) (AUR, falls back to the official AppImage), Unity Hub, VRCX |
 | VR / HTC VIVE | SteamVR helper (`edx-steamvr-fix`), Envision (one-click Monado + xrizer), WiVRn (wireless Vive Focus / XR Elite), xr-hardware udev rules |
 | Mine | [gromfetch](https://github.com/Edx-X11/Gromfetch) runs when you open a terminal; [weather checker](https://github.com/Edx-X11/E_DX-s-weather-script) in the app menu as **E_DX Weather** |
+| RBI | The [RBI package repo](https://packages.etworks.xyz/) is added to pacman, with [RBiPlaneDE](https://github.com/Edx-X11/RBiPlaneDE) (switch to it with `rbiplane apply auto`), [RB-Term](https://github.com/Edx-X11/-RB-Term), [RB-Files](https://github.com/Edx-X11/RB-Files), RBIScript, the RBI Archive, EDX Quill, RBI Crate, E_DX Rose and the RBI Kernel; `pacman -Syu` keeps them updated |
 
 ## Install
 
@@ -49,6 +50,7 @@ Set any of these before the command, e.g. `INSTALL_VR=0 DISK=/dev/nvme0n1 ./arch
 | `GPU_DRIVER` | `auto` | `nvidia`, `nvidia-legacy`, `amd`, `intel`, `nouveau`, `none` |
 | `INSTALL_GAMING` / `INSTALL_VRC` / `INSTALL_VR` / `INSTALL_RICE` | `1` | set `0` to skip |
 | `INSTALL_GROMFETCH` / `INSTALL_WEATHER` | `1` | |
+| `INSTALL_RBI` | `1` | `0` leaves out the RBI package repo and E_DX's apps from it |
 
 Optional pieces (AUR packages, the weather script) never stop the install; anything that fails is listed at the end and in `/var/log/edx-install-warnings.log`.
 What the hardware check found is saved in `/etc/edx/hardware.txt`.
